@@ -15,7 +15,7 @@
 }
 
 :root {
-  --bottom-nav-height: 52px;
+  --bottom-nav-height: 48px;
   --bottom-copyright-height: 20px;
   --bottom-bar-height: calc(var(--bottom-nav-height) + var(--bottom-copyright-height));
 }
