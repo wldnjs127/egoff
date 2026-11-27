@@ -56,6 +56,12 @@ nbdist/
 *.dump
 *.bak
 *.sql.gz
+*.sql.zip
+
+# 로컬 압축 백업
+/backend.zip
+/egoff_assets.zip
+/egoff_handwriting.zip
 
 # OS
 .DS_Store
