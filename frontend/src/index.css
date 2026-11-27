@@ -15,7 +15,9 @@
 }
 
 :root {
-  --bottom-bar-height: 52px;
+  --bottom-nav-height: 52px;
+  --bottom-copyright-height: 20px;
+  --bottom-bar-height: calc(var(--bottom-nav-height) + var(--bottom-copyright-height));
 }
 
 * {
@@ -77,6 +79,26 @@ a {
   color: inherit;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  body {
+    --pixel-cursor: url("/images/pixel-cursor-32.png") 0 0;
+    --pixel-hand-cursor: url("/images/pixel-hand-32.png") 8 0;
+    cursor: var(--pixel-cursor), auto;
+  }
+
+  body :is(a[href], button, select, summary, [role="button"], input[type="button"],
+    input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"],
+    input[type="image"]):not(:disabled, [aria-disabled="true"], [draggable="true"]) {
+    cursor: var(--pixel-hand-cursor), pointer;
+  }
+
+  body :is(textarea, [contenteditable]:not([contenteditable="false"]), input:not([type]), input[type="text"],
+    input[type="search"], input[type="email"], input[type="password"], input[type="url"], input[type="tel"],
+    input[type="number"]) {
+    cursor: text;
+  }
+}
+
 .bottom-home {
   margin-left: auto;
   border-left: 1px solid #aaa;
@@ -132,8 +154,7 @@ a {
 
 /* 선택된 메뉴의 얇은 검정 띠 */
 .bottom-navigation a.active,
-.egoff-tabs a.active,
-.archive-menu a.active {
+.category-bar a.active {
   color: #fff;
   background-color: transparent;
   background-image: linear-gradient(#111, #111);

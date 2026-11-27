@@ -1,0 +1,102 @@
+.support-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+  overflow-wrap: anywhere;
+}
+
+.support-paper {
+  padding: 12px 40px;
+  background: rgb(250 250 250 / 92%);
+  text-align: left;
+}
+
+.support-section {
+  padding: 32px 0;
+  line-height: 1.9;
+}
+
+.support-section + .support-section {
+  border-top: 1px solid rgb(17 17 17 / 18%);
+}
+
+.support-section h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.support-section p {
+  margin: 0;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.support-section p + p {
+  margin-top: 16px;
+}
+
+.support-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.support-section-heading h2 {
+  margin: 0;
+}
+
+.support-ghost {
+  width: 28px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.support-action {
+  margin-top: 24px;
+}
+
+.support-benefits {
+  margin: 0;
+  padding-inline-start: 1.5em;
+}
+
+.support-donate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 12px 28px;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.support-page a:focus-visible {
+  outline: 2px dashed #111;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .support-paper {
+    padding: 4px 20px;
+  }
+
+  .support-section {
+    padding: 24px 0;
+    font-size: 14px;
+  }
+
+  .support-section h2 {
+    font-size: 18px;
+  }
+
+  .support-donate {
+    width: 100%;
+  }
+}

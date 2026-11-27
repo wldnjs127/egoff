@@ -1,29 +1,20 @@
-import { NavLink } from 'react-router'
+
+import { useSearchParams } from 'react-router'
+import ArchiveFilmList from '../components/ArchiveFilmList.jsx'
+import { getFestivalEditionLabel } from '../data/festivals.js'
+import useFilmRequest from '../hooks/useFilmRequest.js'
 import './ArchiveFilmsPage.css'
 
+
+function ConnectedFilmList() {
+  const [params] = useSearchParams()
+  const edition = params.get('edition') ?? ''
+  const { data, status, retry } = useFilmRequest(edition ? `?editionNumber=${encodeURIComponent(edition)}` : '')
+  const editions = Array.from({ length: 6 }, (_, index) => ({ value: String(6 - index), label: getFestivalEditionLabel(6 - index) }))
+  return <ArchiveFilmList films={data ?? []} editions={editions} status={status === 'missing' ? 'error' : status} onRetry={retry}
+    resolveDetailHref={(film) => `/archive/films/${encodeURIComponent(film.id)}${params.size ? `?${params}` : ''}`} />
+}
+
 export default function ArchiveFilmsPage() {
-  return (
-    <section className="archive-films-page">
-      <nav className="archive-menu" aria-label="아카이브">
-        <NavLink to="/archive" end>
-          역대 영화제
-        </NavLink>
-        <NavLink to="/archive/films">
-          역대 상영작
-        </NavLink>
-      </nav>
-
-      <h1>역대 상영작</h1>
-
-      <div className="archive-filters" aria-label="영화제 회차">
-        <button type="button" aria-pressed="true">
-          전체
-        </button>
-      </div>
-
-      <p className="archive-empty">
-        상영작 정보를 준비하고 있습니다.
-      </p>
-    </section>
-  )
+  return <section className="archive-films-page archive-list-content" aria-label="역대 상영작"><ConnectedFilmList /></section>
 }

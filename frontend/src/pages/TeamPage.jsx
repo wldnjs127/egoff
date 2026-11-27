@@ -1,17 +1,20 @@
 import { useState } from "react";
+import ExternalLinkIcon from "../components/ExternalLinkIcon.jsx";
+import { getInstagramProfileUrl } from "../data/socialLinks.js";
 import "./TeamPage.css";
 
 // 실제 팀원 정보를 받으면 이 부분만 수정
 const members = [
-  { id: 1, name: "성동", bio: "떠돌고 있어요.", sns: "nuealieun", email: "castleisme@naver.com" },
-  { id: 2, name: "채신", bio: "지떠유영 4회부터 함께하게된 유령지망생. 영화제 세계관 기획과 카피라이팅 도전 중 . . . 👻", sns: "no.9l2", email: " iam_x_@naver.com" },
-  { id: 3, name: "리진", bio: "소개 준비 중", sns: "", email: "" },
-  { id: 4, name: "져니", bio: "소개 준비 중", sns: "", email: "" },
+  { id: 1, name: "성동", bio: "떠돌고 있어요. . .", sns: "https://www.instagram.com/nuealieun?bqrl=MWc0MjBib2FjMmlnNA==", email: "" },
+  { id: 2, name: "채신", bio: "영화제 세계관 기획과 카피라이팅 도전 중 . . . 👻", sns: "https://www.instagram.com/no.9l2?lqvp=YTAyazRpY3plbzA3", email: "" },
+  { id: 3, name: "리진", bio: "직장인이라 바쁨", sns: "https://www.instagram.com/leeenij?knvt=MXE0eTNxZGlmaGJ3aQ==", email: "" },
+  { id: 4, name: "져니", bio: "영화도 보고 가끔 개발도 합니다. . .", sns: "", email: "" },
 ];
 
 export default function TeamPage() {
   const [selectedId, setSelectedId] = useState(null);
   const selected = members.find((member) => member.id === selectedId);
+  const instagramUrl = getInstagramProfileUrl(selected?.sns);
 
   return (
     <article className="team-page">
@@ -65,20 +68,18 @@ export default function TeamPage() {
               닫기 ×
             </button>
 
-            <h3>{selected.name}</h3>
+            <h3 className="team-profile-name">
+              {selected.name}
+              {instagramUrl && (
+                <a href={instagramUrl} target="_blank" rel="noopener noreferrer"
+                  aria-label={`${selected.name} 인스타그램`} title={`${selected.name} 인스타그램`}>
+                  <ExternalLinkIcon type="instagram" size={20} />
+                </a>
+              )}
+            </h3>
             <p>{selected.bio}</p>
 
             <div className="team-contact">
-              {selected.sns && (
-                <a
-                  href={selected.sns}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  SNS ↗
-                </a>
-              )}
-
               {selected.email && (
                 <a href={`mailto:${selected.email}`}>{selected.email}</a>
               )}

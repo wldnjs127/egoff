@@ -1,13 +1,25 @@
-import { Route, Routes, useLocation } from "react-router";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 import TeamPage from './pages/TeamPage'
 import UniversePage from "./pages/UniversePage";
-import ArchiveFilmsPage from "./pages/ArchiveFilmsPage";
+import ArchiveFilmsPage from "./pages/ArchiveFilmSPage.jsx";
+import ArchiveFestivalsPage from "./pages/ArchiveFestivalsPage.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
-import SixthEgoffPage from "./pages/SixthEgoffPage.jsx";
+import FestivalDetailPage from "./pages/FestivalDetailPage.jsx";
 import EgoffPage from "./pages/EgoffPage.jsx";
 import BottomNav from "./components/BottomNav.jsx";
 import HomePage from "./pages/HomePage.jsx";
-import BoardPage from "./pages/BoardPage.jsx";
+import BoardComingSoon from "./pages/BoardComingSoon.jsx";
+import ShopPage from "./pages/ShopPage.jsx";
+import PageTitle from "./components/PageTitle.jsx";
+import SupportPage from "./pages/SupportPage.jsx";
+import ArchivePage from "./pages/ArchivePage.jsx";
+import FilmDetailPage from './pages/FilmDetailPage.jsx';
+import ContentsPage from './pages/ContentsPage.jsx';
+
+function LegacyShopRedirect() {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate replace to={`${pathname.replace(/^\/shop/, '/contents')}${search}${hash}`} />;
+}
 
 export default function App() {
   const { pathname } = useLocation();
@@ -25,18 +37,26 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/egoff" element={<EgoffPage />}>
-            <Route index element={<SixthEgoffPage />} />
+            <Route index element={<FestivalDetailPage mode="current" />} />
             <Route path="identity" element={<UniversePage />} />
             <Route path="team" element={<TeamPage />} />
           </Route>
-          <Route path="/archive" element={<h1>역대 영화제</h1>} />
-          <Route path="/archive/films" element={<ArchiveFilmsPage />} />
-          <Route path="/shop" element={<h1>상점</h1>} />
-          <Route path="/board" element={<BoardPage />} />
-          <Route path="/calendar" element={<h1>달력</h1>} />
-          <Route path="/faq" element={<h1>자주 묻는 질문</h1>} />
-          <Route path="/support" element={<h1>후원</h1>} />
-          <Route path="*" element={<h1>페이지를 찾을 수 없습니다.</h1>} />
+          <Route path="/archive" element={<ArchivePage />}>
+            <Route index element={<ArchiveFestivalsPage />} />
+            <Route path="films" element={<ArchiveFilmsPage />} />
+            <Route path="films/:filmId" element={<FilmDetailPage />} />
+            <Route path=":edition" element={<FestivalDetailPage />} />
+          </Route>
+          <Route path="/contents" element={<ContentsPage />} />
+          <Route path="/contents/monthly-ghost" element={<ShopPage category="monthly" />} />
+          <Route path="/contents/goods" element={<ShopPage category="goods" />} />
+          <Route path="/shop" element={<LegacyShopRedirect />} />
+          <Route path="/shop/monthly-ghost" element={<LegacyShopRedirect />} />
+          <Route path="/shop/goods" element={<LegacyShopRedirect />} />
+          <Route path="/board/*" element={<BoardComingSoon />} />
+          <Route path="/calendar" element={<Navigate to="/" replace />} />
+          <Route path="/support" element={<SupportPage />} />
+          <Route path="*" element={<PageTitle title="페이지를 찾을 수 없습니다." />} />
         </Routes>
       </main>
 

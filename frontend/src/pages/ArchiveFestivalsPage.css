@@ -1,0 +1,15 @@
+.festival-collection-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; font-size: 12px; }
+.festival-poster-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; align-items: start; list-style: none; margin: 0; padding: 0; }
+.festival-poster-card { min-width: 0; }
+.festival-poster-card > a { display: block; color: inherit; text-decoration: none; }
+.festival-poster-card > a:hover { outline: 1px solid #111; outline-offset: 2px; }
+.festival-poster-card > a:focus-visible { outline: 2px dashed #111; outline-offset: 4px; }
+.festival-poster-card figure { margin: 0; }
+.festival-poster-media img { display: block; width: 100%; height: auto; }
+.festival-poster-placeholder { display: grid; place-items: center; aspect-ratio: 1; background: rgb(235 235 228 / 75%); color: #666; font-size: 12px; }
+.festival-poster-card figcaption { padding: 10px 8px 12px; background: rgb(250 250 250 / 85%); }
+.festival-poster-card h2 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.4; }
+@media (max-width: 700px) {
+  .festival-poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .festival-poster-card h2 { font-size: 20px; }
+}
