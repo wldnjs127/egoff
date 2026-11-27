@@ -1,0 +1,90 @@
+.page-content:has(> .board-coming-soon) {
+  --board-content-height: calc(100dvh - var(--site-header-height) - var(--bottom-bar-height) - env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  min-height: var(--board-content-height);
+}
+
+.board-coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(540px, 100%, max(160px, calc(var(--board-content-height) - 72px)));
+  container-type: inline-size;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px 0;
+}
+
+.board-coming-soon-figure {
+  position: relative;
+  width: 54.45%;
+  margin-top: 10.5cqi;
+}
+
+.board-coming-soon-ghost {
+  position: relative;
+  aspect-ratio: 1092 / 1112;
+  overflow: hidden;
+}
+
+.board-coming-soon-ghost img {
+  position: absolute;
+  top: -9.44%;
+  left: -8.61%;
+  width: 114.84%;
+  height: auto;
+}
+
+.board-coming-soon-helmet {
+  position: absolute;
+  top: -15%;
+  left: 19%;
+  width: 57%;
+  transform: rotate(6deg);
+}
+
+.board-coming-soon-bubble {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 6cqi 4cqi calc(6cqi + 20px);
+  color: #fff;
+  font-size: 5cqi;
+  line-height: 1.65;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.board-coming-soon-bubble p {
+  margin: 0;
+}
+
+.board-coming-soon-bubble::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #000;
+  clip-path: polygon(
+    15px 0, calc(100% - 15px) 0, calc(100% - 15px) 5px, calc(100% - 10px) 5px,
+    calc(100% - 10px) 10px, calc(100% - 5px) 10px, calc(100% - 5px) 15px, 100% 15px,
+    100% calc(100% - 35px), calc(100% - 5px) calc(100% - 35px),
+    calc(100% - 5px) calc(100% - 30px), calc(100% - 10px) calc(100% - 30px),
+    calc(100% - 10px) calc(100% - 25px), calc(100% - 15px) calc(100% - 25px),
+    calc(100% - 15px) calc(100% - 20px), calc(50% + 12px) calc(100% - 20px),
+    calc(50% + 12px) calc(100% - 14px), calc(50% + 6px) calc(100% - 14px),
+    calc(50% + 6px) calc(100% - 7px), 50% calc(100% - 7px),
+    50% 100%, calc(50% - 7px) 100%, calc(50% - 7px) calc(100% - 20px),
+    15px calc(100% - 20px), 15px calc(100% - 25px),
+    10px calc(100% - 25px), 10px calc(100% - 30px),
+    5px calc(100% - 30px), 5px calc(100% - 35px), 0 calc(100% - 35px),
+    0 15px, 5px 15px, 5px 10px, 10px 10px, 10px 5px, 15px 5px
+  );
+  content: "";
+}
+
+@media (max-width: 600px) {
+  .board-coming-soon {
+    max-width: 90%;
+  }
+}
