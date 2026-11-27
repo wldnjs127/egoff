@@ -11,14 +11,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.egoff.domain.festival.dto.FestivalDetailResponse;
 import com.egoff.domain.festival.dto.FestivalListResponse;
 import com.egoff.domain.festival.service.FestivalYearService;
+import com.egoff.global.config.CorsConfig;
 import java.util.List;
-import java.util.Map;
+import java.io.IOException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Bean;
 import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.core.env.MapPropertySource;
+import org.springframework.core.io.support.ResourcePropertySource;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockServletContext;
 import org.springframework.test.web.servlet.MockMvc;
@@ -33,12 +34,12 @@ class FestivalYearControllerTest {
     private MockMvc mvc;
 
     @BeforeEach
-    void setUpMvcWithoutApplicationOrDatabase() {
+    void setUpMvcWithoutApplicationOrDatabase() throws IOException {
         context = new AnnotationConfigWebApplicationContext();
         context.setServletContext(new MockServletContext());
-        context.getEnvironment().getPropertySources().addFirst(new MapPropertySource(
-                "test", Map.of("FRONTEND_ORIGIN", "http://localhost:5173")));
-        context.register(ApiTestConfiguration.class);
+        context.getEnvironment().getPropertySources().addFirst(
+                new ResourcePropertySource("classpath:application-dev.properties"));
+        context.register(ApiTestConfiguration.class, CorsConfig.class);
         context.refresh();
         service = context.getBean(FestivalYearService.class);
         mvc = MockMvcBuilders.webAppContextSetup(context).build();
