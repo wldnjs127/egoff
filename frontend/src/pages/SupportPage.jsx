@@ -31,7 +31,9 @@ export default function SupportPage({ data = supportInfo }) {
           <h2 id="support-method-title">후원 방법</h2>
           <p>아래 링크에 접속하시어 후원 신청서를 작성해 주세요. 제출해 주신 내용을 바탕으로 담당자가 확인 후 후원 안내 메일을 보내드릴 예정입니다.</p>
           <div className="support-action">
-            <a className="support-donate" href={data.formUrl}>후원 신청 링크</a>
+            <a className="support-donate" href={data.formUrl} target="_blank" rel="noopener noreferrer">
+              후원 신청 링크
+            </a>
           </div>
         </section>
 
