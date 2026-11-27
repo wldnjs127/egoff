@@ -1,3 +1,4 @@
+import HomeTitleShadow from './HomeTitleShadow.jsx'
 import './HomePage.css'
 
 export default function HomePage() {
@@ -17,7 +18,8 @@ export default function HomePage() {
               />
             </defs>
 
-            <text>
+            <HomeTitleShadow titleId="home-title-face" />
+            <text id="home-title-face">
               <textPath
                 href="#home-title-curve"
                 startOffset="50%"
@@ -37,8 +39,11 @@ export default function HomePage() {
           height="1655"
         />
 
-        <div className="home-ghost" aria-hidden="true">
-          <img src="/images/ghost-2.png" alt="" />
+        <div className="home-ghost home-ghost-lowpoly" aria-hidden="true">
+          <img
+            src="/images/ghost-lowpoly.png"
+            alt=""
+          />
         </div>
       </div>
     </section>

@@ -47,9 +47,6 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-}
-
-.home-title text {
   fill: #111;
   font-family: "Mona12", sans-serif;
   font-size: 104px;
@@ -83,6 +80,18 @@
   aspect-ratio: auto;
   left: -82.149%;
   top: -45.043%;
+}
+
+.home-ghost-lowpoly {
+  width: 24%;
+  aspect-ratio: 1092 / 1112;
+}
+
+/* 1254px 정사각형 원본에서 캐릭터 주변의 투명 여백을 제외한다. */
+.home-ghost-lowpoly img {
+  width: 114.84%;
+  left: -8.61%;
+  top: -9.44%;
 }
 
 @keyframes ghost-horizontal {
@@ -123,7 +132,7 @@
 }
 
 @media (max-width: 600px) {
-  .home-title text {
+  .home-title svg {
     font-size: 120px;
     letter-spacing: 2px;
   }
